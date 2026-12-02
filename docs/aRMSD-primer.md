@@ -11,7 +11,7 @@ environment of Python 3.11 (or above). Either download the .zip archive,
 or clone the [GitHub repository](https://github.com/nbehrnd/aRMSD). By
 the command of
 
-``` bash
+```bash
 pip install .
 ```
 
@@ -26,7 +26,7 @@ The following tree diagram recapitulates key points of the workflow on
 .xyz data. Files `M1.xyz` and `M2.xyz` can be found in folder
 `examples`.
 
-``` markdown
+```markdown
 ├── reading input structures, for instance M1.xyz and M2.xyz
 │
 │
@@ -143,7 +143,7 @@ and to start the program freshly again.
 
 The program's note
 
-``` bash
+```bash
 No standard deviations were found!
 ```
 
@@ -192,7 +192,7 @@ system, it is possible to toggle on/off an anaglyph representation, too.
 ![](./docSources/aRMSD-structureVisualizerDefault-scaled.png)
 
 | command                                 | function                  |
-|-----------------------------------------|---------------------------|
+| --------------------------------------- | ------------------------- |
 | dragging with left mouse button (`LMB`) | tilt the scene            |
 | `CTRL + LMB`                            | roll the scene            |
 | `Shift + LMB`                           | pane the scene            |
@@ -333,7 +333,7 @@ Last, but not least, a few words of caution:
   require the model data you have to be converted into `.xyz`, for
   example with `babel`[^3] using a pattern of
 
-  ``` shell
+  ```shell
   babel input.pdb -O converted.xyz
   ```
 
@@ -397,7 +397,7 @@ range of H up to and including Rn.
 As X-ray scattering factors depend on the electron cloud of the atom
 (chiefly: increase by atomic number *Z*), here, a discern of two
 structures becomes more sensitive if the two structures to compare with
-each other inlcude "heavy atoms" (or *good scatterers*). In similar
+each other include "heavy atoms" (or *good scatterers*). In similar
 line, the potential discern by the other optional weights increases with
 heavy atoms in the conformers, too. In the case of X-ray scattering
 values, `aRMSD` allows the user to tune the "the incident radiation" by
@@ -415,14 +415,14 @@ Throughout the tests, `aRMSD` assigned each GARD the d values of 0.3 and
 (the default geometric Kabsch test); and the optional mutually exclusive
 weights `xsf_sq` X-ray scattering values, `mass` atomic mass,
 `n_electrons` total electron count per atom, `n_core_electrons` count of
-core electrons per atom, `rho_sph` sperical electron densities, and
+core electrons per atom, `rho_sph` spherical electron densities, and
 `rho_lda` LDA electron densities. The multi-center-correction (`mcc`,
 default level: False) is not available for every weight. These
 abbreviations equally are used in the optional summary written, file
 `aRMSD_log.out`.
 
 | method           | target | E (eV) | refined RMSD | superpos. R^2 | cosine similarity | GARD score |
-|:-----------------|-------:|-------:|-------------:|--------------:|------------------:|-----------:|
+| :--------------- | -----: | -----: | -----------: | ------------: | ----------------: | ---------: |
 | geometric        |        |        |      0.16376 |       0.99831 |           0.99925 |    1.00000 |
 | xsf_sq           |     Mo |  17479 |      0.08368 |       0.99827 |           0.99938 |    0.99871 |
 | xsf_sq, mcc      |     Mo |  17479 |      0.11429 |       0.99823 |           0.99928 |    0.98203 |
@@ -445,7 +445,7 @@ abbreviations equally are used in the optional summary written, file
 | rho_lda, mcc     |        |        |      0.13908 |       0.99829 |           0.99925 |    0.98055 |
 
 For a selection of methods, running the purely geometric Kabsch test vs
-one weighted by the atomic masses, or one weighted agains X-ray
+one weighted by the atomic masses, or one weighted against X-ray
 scattering factors (against presumed Cu or Mo radiation, without or with
 multi-center-contribution correction), the results of the scrutiny are
 illustrated below.[^6]
@@ -513,7 +513,7 @@ set to `False`, there is no lateral color bar, too.
 "collect the results". Below is the summary of the successful Kabsch
 test with example data `M1.xyz` and `M2.xyz`:
 
-``` text
+```text
 +------------------------------------------------------------------------------+
 |              aRMSD - automatic RMSD Calculator (version 1.0.0)               |
 |                      Arne Wagner, Norwid Behrnd (2026)                       |
@@ -673,7 +673,7 @@ The two test data are provided by the GitHub repository (folder
 `examples`), the Kabsch test was run in an instance of Linux
 Debian 13/trixie with Python 3.13.5.
 
-``` text
+```text
 
 ================================================================================
                           aRMSD (version 1.0.0, 2026)
@@ -1269,49 +1269,49 @@ Entries are: Atoms, values in the Model and Reference, difference
 --------------------------------------------------------------------------------
 ```
 
-[^1]: Model `M1.xyz` and `M1.pdb` are derivated from entry `FEHGAB` of
-    CCDC's CSD file; primary reference: Santana, M. D.; Lozano, A. A.;
-    García, G.; López, G.; Pérez, J. Five-Coordinate Nickel(ii)
-    Complexes with Carboxylate Anions and Derivatives of
-    1,5,9-Triazacyclododec-1-Ene: Structural and1 H NMR Spectroscopic
-    Studies. *Dalton Trans.* **2005**, No. 1, 104-109.
-    <https://doi.org/10.1039/B413547D>. `M2.xyz` and `M2.pdb` are
-    derivated from entry `IVUYEE` of CCDC's CSD file; primary reference:
-    Poyraz, M.; Banti, C. N.; Kourkoumelis, N.; Dokorou, V.; Manos, M.
-    J.; Simčič, M.; Golič-Grdadolnik, S.; Mavromoustakos, T.;
-    Giannoulis, A. D.; Verginadis, I. I.; Charalabopoulos, K.;
-    Hadjikakou, S. K. Synthesis, Structural Characterization and
-    Biological Studies of Novel Mixed Ligand Ag(I) Complexes with
-    Triphenylphosphine and Aspirin or Salicylic Acid. *Inorg. Chim.
-    Acta* **2011**, *375* (1), 114–121.
-    <https://doi.org/10.1016/j.ica.2011.04.032>.
+\[^1\]: Model `M1.xyz` and `M1.pdb` are derivated from entry `FEHGAB` of
+CCDC's CSD file; primary reference: Santana, M. D.; Lozano, A. A.;
+García, G.; López, G.; Pérez, J. Five-Coordinate Nickel(ii)
+Complexes with Carboxylate Anions and Derivatives of
+1,5,9-Triazacyclododec-1-Ene: Structural and1 H NMR Spectroscopic
+Studies. *Dalton Trans.* **2005**, No. 1, 104-109.
+<https://doi.org/10.1039/B413547D>. `M2.xyz` and `M2.pdb` are
+derivated from entry `IVUYEE` of CCDC's CSD file; primary reference:
+Poyraz, M.; Banti, C. N.; Kourkoumelis, N.; Dokorou, V.; Manos, M.
+J.; Simčič, M.; Golič-Grdadolnik, S.; Mavromoustakos, T.;
+Giannoulis, A. D.; Verginadis, I. I.; Charalabopoulos, K.;
+Hadjikakou, S. K. Synthesis, Structural Characterization and
+Biological Studies of Novel Mixed Ligand Ag(I) Complexes with
+Triphenylphosphine and Aspirin or Salicylic Acid. *Inorg. Chim.
+Acta* **2011**, *375* (1), 114–121.
+<https://doi.org/10.1016/j.ica.2011.04.032>.
 
-[^2]: Dolomanov, O. V.; Bourhis, L. J.; Gildea, R. J.; Howard, J. A. K.;
-    Puschmann, H. OLEX2 : A Complete Structure Solution, Refinement and
-    Analysis Program. *J. Appl. Crystallogr.* **2009**, *42* (2),
-    339–341. <https://doi.org/10.1107/S0021889808042726>. Olex2,
-    version 1.2.10.
+\[^2\]: Dolomanov, O. V.; Bourhis, L. J.; Gildea, R. J.; Howard, J. A. K.;
+Puschmann, H. OLEX2 : A Complete Structure Solution, Refinement and
+Analysis Program. *J. Appl. Crystallogr.* **2009**, *42* (2),
+339–341. <https://doi.org/10.1107/S0021889808042726>. Olex2,
+version 1.2.10.
 
-[^3]: Open Babel, <http://openbabel.org/>. For further details, see
-    O’Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.; Vandermeersch,
-    T.; Hutchison, G. R. Open Babel: An Open Chemical Toolbox. *J
-    Cheminform* **2011**, *3* (1), 33.
-    <https://doi.org/10.1186/1758-2946-3-33>.
+\[^3\]: Open Babel, <http://openbabel.org/>. For further details, see
+O’Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.; Vandermeersch,
+T.; Hutchison, G. R. Open Babel: An Open Chemical Toolbox. *J
+Cheminform* **2011**, *3* (1), 33.
+<https://doi.org/10.1186/1758-2946-3-33>.
 
-[^4]: The approximate wavelength of K alpha-1 lines of typical targets
-    are 0.709 A (Mo, 17479 eV), 1.541 A (Cu, 8049 eV); 2.290 A (Cr,
-    5415 eV), 1.1936 A (Fe, 6404 eV), 1.789 A (Co, 6930 eV), or 0.559 A
-    (Ag, 17479 eV).
+\[^4\]: The approximate wavelength of K alpha-1 lines of typical targets
+are 0.709 A (Mo, 17479 eV), 1.541 A (Cu, 8049 eV); 2.290 A (Cr,
+5415 eV), 1.1936 A (Fe, 6404 eV), 1.789 A (Co, 6930 eV), or 0.559 A
+(Ag, 17479 eV).
 
-[^5]: File `Mo-complex-exp.xyz` is a rewrite of CCDC's record `SAZJIO`
-    (accession number 865133 by 31/05/2012, CCDC assigned identifier
-    <https://doi.org/10.5517/ccy17jq>) by Jmol as accessed on
-    2026-07-23, file `Mo-complex-exp.cif`. The primary literature
-    reference: Wagner, A.; Kaifer, E.; Himmel, H.-J. Diborane(4)–Metal
-    Bonding: Between Hydrogen Bridges and Frustrated Oxidative Addition.
-    *Chem. Commun.* **2012**, *48* (43), 5277.
-    <https://doi.org/10.1039/c2cc31671d>.
+\[^5\]: File `Mo-complex-exp.xyz` is a rewrite of CCDC's record `SAZJIO`
+(accession number 865133 by 31/05/2012, CCDC assigned identifier
+<https://doi.org/10.5517/ccy17jq>) by Jmol as accessed on
+2026-07-23, file `Mo-complex-exp.cif`. The primary literature
+reference: Wagner, A.; Kaifer, E.; Himmel, H.-J. Diborane(4)–Metal
+Bonding: Between Hydrogen Bridges and Frustrated Oxidative Addition.
+*Chem. Commun.* **2012**, *48* (43), 5277.
+<https://doi.org/10.1039/c2cc31671d>.
 
-[^6]: Directory `docs/docSources` of the GitHub repository includes
-    these and additional visualizations for additional weights about the
-    same Mo complex in the same orientation.
+\[^6\]: Directory `docs/docSources` of the GitHub repository includes
+these and additional visualizations for additional weights about the
+same Mo complex in the same orientation.

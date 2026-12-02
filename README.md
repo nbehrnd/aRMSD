@@ -1,5 +1,6 @@
----
----
+______________________________________________________________________
+
+______________________________________________________________________
 
 ![](./aRMSD_logo.png)
 
@@ -103,42 +104,41 @@ disposition. For details, see folder `docs` or the primer on
 
 # Footnotes
 
-[^1]: Kabsch, W. A Solution for the Best Rotation to Relate Two Sets of
-    Vectors. *Acta Cryst. A* **1976**, *32* (5), 922–923.
-    <https://doi.org/10.1107/S0567739476001873>.
+\[^1\]: Kabsch, W. A Solution for the Best Rotation to Relate Two Sets of
+Vectors. *Acta Cryst. A* **1976**, *32* (5), 922–923.
+<https://doi.org/10.1107/S0567739476001873>.
 
-[^2]: <http://www.vtk.org>
+\[^4\]: Wagner, A. Himmel, H.-J. aRMSD: A Comprehensive Tool for
+Structural Analysis. *J. Chem. Inf. Model.*, **2017**, *57*,
+428–438. <https://doi.org/10.1021/acs.jcim.6b00516>.
 
-[^3]: <https://matplotlib.org/>
+\[^5\]: Wagner, A. Synthese und Koordinationschemie
+guanidinatstabilisierter Diboranverbindungen. (Synthesis and
+Coordination Chemistry of Guanidinate-Stabilised Diboranes) PhD
+thesis (2015), University of Heidelberg (Germany). Written in German
+including an English summary. The pdf of this document may be found
+at the doi 10.11588/heidok.00019018.
 
-[^4]: Wagner, A. Himmel, H.-J. aRMSD: A Comprehensive Tool for
-    Structural Analysis. *J. Chem. Inf. Model.*, **2017**, *57*,
-    428–438. <https://doi.org/10.1021/acs.jcim.6b00516>.
+\[^6\]: Open Babel, <http://openbabel.org/wiki/Main_Page>. For further
+details, see by O'Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.;
+Vandermeersch, T.; Hutchison, G. R. Open Babel: An open chemical
+toolbox. *J. Cheminf.* **2011**, *3*:33.
+<https://doi.org/10.1186/1758-2946-3-33>.
 
-[^5]: Wagner, A. Synthese und Koordinationschemie
-    guanidinatstabilisierter Diboranverbindungen. (Synthesis and
-    Coordination Chemistry of Guanidinate-Stabilised Diboranes) PhD
-    thesis (2015), University of Heidelberg (Germany). Written in German
-    including an English summary. The pdf of this document may be found
-    at the doi 10.11588/heidok.00019018.
+\[^7\]: Baber, J. C.; Thompson, D. C.; Cross, J. B.; Humblet, C. GARD: A
+Generally Applicable Replacement for RMSD. *J. Chem. Inf. Model.*
+**2009**, *49* (8), 1889–1900. <https://doi.org/10.1021/ci9001074>.
 
-[^6]: Open Babel, <http://openbabel.org/wiki/Main_Page>. For further
-    details, see by O'Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.;
-    Vandermeersch, T.; Hutchison, G. R. Open Babel: An open chemical
-    toolbox. *J. Cheminf.* **2011**, *3*:33.
-    <https://doi.org/10.1186/1758-2946-3-33>.
+\[^8\]: Kildgaard, J. V.; Mikkelsen, K. V.; Bilde, M.; Elm, J. Hydration
+of Atmospheric Molecular Clusters: A New Method for Systematic
+Configurational Sampling. *J. Phys. Chem. A* **2018**, *122*,
+5026–5036. <https://doi.org/10.1021/acs.jpca.8b02758>.
 
-[^7]: Baber, J. C.; Thompson, D. C.; Cross, J. B.; Humblet, C. GARD: A
-    Generally Applicable Replacement for RMSD. *J. Chem. Inf. Model.*
-    **2009**, *49* (8), 1889–1900. <https://doi.org/10.1021/ci9001074>.
+\[^9\]: Temeslo, B.; Mabey, J. M.; Kubota, T.; Appiah-Padi, N.; Shields,
+G. C. ArbAlign: A Tool for Optimal Alignment of Arbitrarily Ordered
+Isomers Using the Kuhn-Munkres Algorithm. *J. Chem. Inf. Model.*
+**2017**, *57*, 1045–1054.
+<https://doi.org/10.1021/acs.jcim.6b00546>.
 
-[^8]: Kildgaard, J. V.; Mikkelsen, K. V.; Bilde, M.; Elm, J. Hydration
-    of Atmospheric Molecular Clusters: A New Method for Systematic
-    Configurational Sampling. *J. Phys. Chem. A* **2018**, *122*,
-    5026–5036. <https://doi.org/10.1021/acs.jpca.8b02758>.
-
-[^9]: Temeslo, B.; Mabey, J. M.; Kubota, T.; Appiah-Padi, N.; Shields,
-    G. C. ArbAlign: A Tool for Optimal Alignment of Arbitrarily Ordered
-    Isomers Using the Kuhn-Munkres Algorithm. *J. Chem. Inf. Model.*
-    **2017**, *57*, 1045–1054.
-    <https://doi.org/10.1021/acs.jcim.6b00546>.
+[^2]: http://www.vtk.org
+[^3]: https://matplotlib.org/

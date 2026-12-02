@@ -426,7 +426,7 @@ class Logger(object):
             output.write(adj_str('Weighting function for Kabsch algorithm...',
                                  suffix='\t') +
                          str(align.wts_type))
-                         
+
             if str(align.wts_type) == "xsf_sq":
                 wavelength_angstrom = 12398/self.xfs_energy
                 wavelength_nm = wavelength_angstrom / 10

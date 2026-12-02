@@ -1,16 +1,16 @@
-####################################################################### 
-# 
-# This file contains crystal structure data downloaded from the 
-# Cambridge Structural Database (CSD) hosted by the Cambridge 
+#######################################################################
+#
+# This file contains crystal structure data downloaded from the
+# Cambridge Structural Database (CSD) hosted by the Cambridge
 # Crystallographic Data Centre (CCDC).
-# 
-# Full information about CCDC data access policies and citation 
-# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1 
-# 
-# Audit and citation data items may have been added by the CCDC. 
-# Please retain this information to preserve the provenance of 
-# this file and to allow appropriate attribution of the data. 
-# 
+#
+# Full information about CCDC data access policies and citation
+# guidelines are available at http://www.ccdc.cam.ac.uk/access/V1
+#
+# Audit and citation data items may have been added by the CCDC.
+# Please retain this information to preserve the provenance of
+# this file and to allow appropriate attribution of the data.
+#
 #######################################################################
 
 data_aw64
@@ -21,7 +21,7 @@ _citation_id
 _citation_doi
 _citation_year
 1 10.1039/c2cc31671d 2012
-_audit_update_record             
+_audit_update_record
 ;
 2012-01-30 deposited with the CCDC.	2026-07-23 downloaded from the CCDC.
 ;
@@ -29,7 +29,7 @@ _audit_update_record
 
 
 _audit_creation_method           SHELXL-97
-_chemical_name_systematic        
+_chemical_name_systematic
 ;
 ?
 ;
@@ -94,7 +94,7 @@ _exptl_absorpt_correction_T_min  ?
 _exptl_absorpt_correction_T_max  ?
 _exptl_absorpt_process_details   ?
 
-_exptl_special_details           
+_exptl_special_details
 ;
 ?
 ;
@@ -133,7 +133,7 @@ _computing_structure_solution    'SHELXS-97 (Sheldrick, 1997)'
 _computing_structure_refinement  'SHELXL-97 (Sheldrick, 1997)'
 _computing_molecular_graphics    'XPMA (Zsolnai, Huttner, 1994)'
 _computing_publication_material  'SHELXL-97 (Sheldrick, 1997)'
-_refine_special_details          
+_refine_special_details
 ;
 Refinement of F^2^ against ALL reflections. The weighted R-factor wR and
 goodness of fit S are based on F^2^, conventional R-factors R are based
@@ -147,7 +147,7 @@ factors based on ALL data will be even larger.
 _refine_ls_structure_factor_coef Fsqd
 _refine_ls_matrix_type           full
 _refine_ls_weighting_scheme      calc
-_refine_ls_weighting_details     
+_refine_ls_weighting_details
 'calc w=1/[\s^2^(Fo^2^)+(0.0446P)^2^+3.1711P] where P=(Fo^2^+2Fc^2^)/3'
 _atom_sites_solution_primary     direct
 _atom_sites_solution_secondary   difmap
@@ -244,7 +244,7 @@ C9 0.0151(11) 0.0210(12) 0.0143(11) 0.000 0.0079(9) 0.000
 C10 0.0143(7) 0.0122(7) 0.0129(7) 0.0023(6) 0.0052(6) -0.0007(6)
 C11 0.0157(11) 0.0200(12) 0.0179(12) 0.000 0.0087(9) 0.000
 
-_geom_special_details            
+_geom_special_details
 ;
 All esds (except the esd in the dihedral angle between two l.s. planes)
 are estimated using the full covariance matrix. The cell esds are taken
