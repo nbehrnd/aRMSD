@@ -1,7 +1,7 @@
 # file name: aRMSD-primer.org
 #+AUTHOR:  Norwid Behrnd
-#+TITLE:   aRMSD primer (version 1.0.1, July 2026)
-#+DATE:    [2027-12-02 Wed]
+#+TITLE:   aRMSD primer (version 1.0.2, December 2026)
+#+DATE:    [2026-12-02 Wed]
 
 #+OPTIONS: ^:nil
 
@@ -14,17 +14,19 @@ basic use is indicated, too.
 * setup of aRMSD
 
 It is recommended to install and use =aRMSD= within a virtual
-environment of Python 3.11 (or above).  Either download the .zip
-archive, or clone the [[https://github.com/nbehrnd/aRMSD][GitHub repository]].  By the command of
+environment of Python 3.12 (or above).  Either download the .zip
+archive, or clone the [[https://github.com/nbehrnd/aRMSD][GitHub repository]].  By either command of
 
 #+begin_src bash :results nil
-  pip install .
+  pipx install .
+  uv tool install .
 #+end_src
 
-within this folder, =pyproject.toml= resolves the program's
-dependencies on [[https://pypi.org/][pypi.org]].  Be aware this support requires up to about
-0.8GB of permanent memory.  When successful, the installation provides
-the CLI =armsd= (all lowercase) as a new command.
+within this folder, =pyproject.toml= (package manager =pipx=) or
+=uv.lock= (package manager =uv=) resolves the program's dependencies
+on [[https://pypi.org/][pypi.org]].  Be aware this support requires up to about 0.8GB of
+permanent memory.  When successful, the installation provides the CLI
+=armsd= (all lowercase) as a new command.
 
 * workflow overview
 
@@ -744,6 +746,9 @@ Addition. /Chem. Commun./ *2012*, /48/
 includes these and additional visualizations for additional weights
 about the same Mo complex in the same orientation.
 * reference outputs
+:PROPERTIES:
+:ID:       bdf4d9f2-bd2b-44c6-8bb1-2a3c09e164a8
+:END:
 
 ** optional permanent record =aRMSD_logfile.out=
 
