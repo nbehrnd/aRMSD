@@ -35,6 +35,6 @@ author.
 
 from __future__ import absolute_import
 
-from .aRMSD import run, __aRMSD_version__, __author__
+from .aRMSD import __aRMSD_version__, __author__, run
 
 __version__ = __aRMSD_version__

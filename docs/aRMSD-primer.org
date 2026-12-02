@@ -1,8 +1,7 @@
 # file name: aRMSD-primer.org
-# last edit: [2026-07-25 Sat]
 #+AUTHOR:  Norwid Behrnd
-#+TITLE:   aRMSD primer (version 1.0.1, July 2026)
-#+DATE:    [2026-07-25 Sat]
+#+TITLE:   aRMSD primer (version 1.0.2, December 2026)
+#+DATE:    [2026-12-02 Wed]
 
 #+OPTIONS: ^:nil
 
@@ -15,17 +14,19 @@ basic use is indicated, too.
 * setup of aRMSD
 
 It is recommended to install and use =aRMSD= within a virtual
-environment of Python 3.11 (or above).  Either download the .zip
-archive, or clone the [[https://github.com/nbehrnd/aRMSD][GitHub repository]].  By the command of
+environment of Python 3.12 (or above).  Either download the .zip
+archive, or clone the [[https://github.com/nbehrnd/aRMSD][GitHub repository]].  By either command of
 
 #+begin_src bash :results nil
-  pip install .
+  pipx install .
+  uv tool install .
 #+end_src
 
-within this folder, =pyproject.toml= resolves the program's
-dependencies on [[https://pypi.org/][pypi.org]].  Be aware this support requires up to about
-0.8GB of permanent memory.  When successful, the installation provides
-the CLI =armsd= (all lowercase) as a new command.
+within this folder, =pyproject.toml= (package manager =pipx=) or
+=uv.lock= (package manager =uv=) resolves the program's dependencies
+on [[https://pypi.org/][pypi.org]].  Be aware this support requires up to about 0.8GB of
+permanent memory.  When successful, the installation provides the CLI
+=armsd= (all lowercase) as a new command.
 
 * workflow overview
 
@@ -584,7 +585,7 @@ the range of H up to and including Rn.
 As X-ray scattering factors depend on the electron cloud of the atom
 (chiefly: increase by atomic number /Z/), here, a discern of two
 structures becomes more sensitive if the two structures to compare
-with each other inlcude "heavy atoms" (or /good scatterers/).  In
+with each other include "heavy atoms" (or /good scatterers/).  In
 similar line, the potential discern by the other optional weights
 increases with heavy atoms in the conformers, too. In the case of
 X-ray scattering values, =aRMSD= allows the user to tune the "the
@@ -597,7 +598,7 @@ Instead of the lightweight conformers of aspirinate (model data
 computationally predicted conformer of a Mo complex, and its
 crystallographic determination (converted to .xyz) In folder
 =examples=, this refers to files =Mo_SVP.xyz=, and
-=Mo-complex-exp.xyz=.[fn:Mo_complex]  
+=Mo-complex-exp.xyz=.[fn:Mo_complex]
 
 Throughout the tests, =aRMSD= assigned each GARD the d values of 0.3
 and 1.2. Abbreviations used to describe the Kabsch tests are:
@@ -605,7 +606,7 @@ and 1.2. Abbreviations used to describe the Kabsch tests are:
 mutually exclusive weights =xsf_sq= X-ray scattering values, =mass=
 atomic mass, =n_electrons= total electron count per atom,
 =n_core_electrons= count of core electrons per atom, =rho_sph=
-sperical electron densities, and =rho_lda= LDA electron densities.
+spherical electron densities, and =rho_lda= LDA electron densities.
 The multi-center-correction (=mcc=, default level: False) is not
 available for every weight.  These abbreviations equally are used in
 the optional summary written, file =aRMSD_log.out=.
@@ -638,7 +639,7 @@ the optional summary written, file =aRMSD_log.out=.
 |------------------+--------+--------+--------------+---------------+-------------------+------------|
 
 For a selection of methods, running the purely geometric Kabsch test
-vs one weighted by the atomic masses, or one weighted agains X-ray
+vs one weighted by the atomic masses, or one weighted against X-ray
 scattering factors (against presumed Cu or Mo radiation, without or
 with multi-center-contribution correction), the results of the
 scrutiny are illustrated below.[fn:additional]
@@ -647,7 +648,7 @@ scrutiny are illustrated below.[fn:additional]
 
   [[./docSources/Kabsch_xsf_sq.png]]
 
-  
+
 ** visual adjustments
 
 Visual adjustments the program provides, e.g. in preparation of a
@@ -698,7 +699,7 @@ Settings/.  Among the options there, =-5= allows to change the default
 RYG color scheme from level =True= to =False= (then more like CPK).
 If set to =False=, there is no lateral color bar, too.
 
-  
+
 [fn:CSD]  Model =M1.xyz= and =M1.pdb= are derivated from entry
 =FEHGAB= of CCDC's CSD file; primary reference: Santana, M. D.;
 Lozano, A. A.; García, G.; López, G.; Pérez, J. Five-Coordinate
@@ -745,6 +746,9 @@ Addition. /Chem. Commun./ *2012*, /48/
 includes these and additional visualizations for additional weights
 about the same Mo complex in the same orientation.
 * reference outputs
+:PROPERTIES:
+:ID:       bdf4d9f2-bd2b-44c6-8bb1-2a3c09e164a8
+:END:
 
 ** optional permanent record =aRMSD_logfile.out=
 
@@ -769,4 +773,3 @@ The two test data are provided by the GitHub repository (folder
 Debian 13/trixie with Python 3.13.5.
 
 #+INCLUDE: "./docSources/2026-07-13-cli_log.log" src text
-

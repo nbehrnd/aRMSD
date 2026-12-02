@@ -1,3 +1,7 @@
+______________________________________________________________________
+
+## author: Norwid Behrnd date: [2026-12-02 Wed] title: aRMSD primer (version 1.0.2, December 2026)
+
 # aRMSD
 
 After the installation of `aRMSD`, this primer outlines the comparison
@@ -7,16 +11,18 @@ basic use is indicated, too.
 # setup of aRMSD
 
 It is recommended to install and use `aRMSD` within a virtual
-environment of Python 3.11 (or above). Either download the .zip archive,
+environment of Python 3.12 (or above). Either download the .zip archive,
 or clone the [GitHub repository](https://github.com/nbehrnd/aRMSD). By
-the command of
+either command of
 
-``` bash
-pip install .
+```bash
+pipx install .
+uv tool install .
 ```
 
-within this folder, `pyproject.toml` resolves the program's dependencies
-on [pypi.org](https://pypi.org/). Be aware this support requires up to
+within this folder, `pyproject.toml` (package manager `pipx`) or
+`uv.lock` (package manager `uv`) resolves the program's dependencies on
+[pypi.org](https://pypi.org/). Be aware this support requires up to
 about 0.8GB of permanent memory. When successful, the installation
 provides the CLI `armsd` (all lowercase) as a new command.
 
@@ -26,7 +32,7 @@ The following tree diagram recapitulates key points of the workflow on
 .xyz data. Files `M1.xyz` and `M2.xyz` can be found in folder
 `examples`.
 
-``` markdown
+```markdown
 ├── reading input structures, for instance M1.xyz and M2.xyz
 │
 │
@@ -143,7 +149,7 @@ and to start the program freshly again.
 
 The program's note
 
-``` bash
+```bash
 No standard deviations were found!
 ```
 
@@ -192,7 +198,7 @@ system, it is possible to toggle on/off an anaglyph representation, too.
 ![](./docSources/aRMSD-structureVisualizerDefault-scaled.png)
 
 | command                                 | function                  |
-|-----------------------------------------|---------------------------|
+| --------------------------------------- | ------------------------- |
 | dragging with left mouse button (`LMB`) | tilt the scene            |
 | `CTRL + LMB`                            | roll the scene            |
 | `Shift + LMB`                           | pane the scene            |
@@ -333,7 +339,7 @@ Last, but not least, a few words of caution:
   require the model data you have to be converted into `.xyz`, for
   example with `babel`[^3] using a pattern of
 
-  ``` shell
+  ```shell
   babel input.pdb -O converted.xyz
   ```
 
@@ -397,7 +403,7 @@ range of H up to and including Rn.
 As X-ray scattering factors depend on the electron cloud of the atom
 (chiefly: increase by atomic number *Z*), here, a discern of two
 structures becomes more sensitive if the two structures to compare with
-each other inlcude "heavy atoms" (or *good scatterers*). In similar
+each other include "heavy atoms" (or *good scatterers*). In similar
 line, the potential discern by the other optional weights increases with
 heavy atoms in the conformers, too. In the case of X-ray scattering
 values, `aRMSD` allows the user to tune the "the incident radiation" by
@@ -415,14 +421,14 @@ Throughout the tests, `aRMSD` assigned each GARD the d values of 0.3 and
 (the default geometric Kabsch test); and the optional mutually exclusive
 weights `xsf_sq` X-ray scattering values, `mass` atomic mass,
 `n_electrons` total electron count per atom, `n_core_electrons` count of
-core electrons per atom, `rho_sph` sperical electron densities, and
+core electrons per atom, `rho_sph` spherical electron densities, and
 `rho_lda` LDA electron densities. The multi-center-correction (`mcc`,
 default level: False) is not available for every weight. These
 abbreviations equally are used in the optional summary written, file
 `aRMSD_log.out`.
 
 | method           | target | E (eV) | refined RMSD | superpos. R^2 | cosine similarity | GARD score |
-|:-----------------|-------:|-------:|-------------:|--------------:|------------------:|-----------:|
+| :--------------- | -----: | -----: | -----------: | ------------: | ----------------: | ---------: |
 | geometric        |        |        |      0.16376 |       0.99831 |           0.99925 |    1.00000 |
 | xsf_sq           |     Mo |  17479 |      0.08368 |       0.99827 |           0.99938 |    0.99871 |
 | xsf_sq, mcc      |     Mo |  17479 |      0.11429 |       0.99823 |           0.99928 |    0.98203 |
@@ -445,7 +451,7 @@ abbreviations equally are used in the optional summary written, file
 | rho_lda, mcc     |        |        |      0.13908 |       0.99829 |           0.99925 |    0.98055 |
 
 For a selection of methods, running the purely geometric Kabsch test vs
-one weighted by the atomic masses, or one weighted agains X-ray
+one weighted by the atomic masses, or one weighted against X-ray
 scattering factors (against presumed Cu or Mo radiation, without or with
 multi-center-contribution correction), the results of the scrutiny are
 illustrated below.[^6]
@@ -513,151 +519,7 @@ set to `False`, there is no lateral color bar, too.
 "collect the results". Below is the summary of the successful Kabsch
 test with example data `M1.xyz` and `M2.xyz`:
 
-``` text
-+------------------------------------------------------------------------------+
-|              aRMSD - automatic RMSD Calculator (version 1.0.0)               |
-|                      Arne Wagner, Norwid Behrnd (2026)                       |
-|                                                                              |
-|    A brief description of the program can be found in the manual and in:     |
-|            A. Wagner, PhD thesis, University of Heidelberg, 2015.            |
-|                                                                              |
-|    Cite this program by:                                                     |
-|    A. Wagner, H.-J. Himmel, J. Chem. Inf. Model, 2017, 57, 428-438           |
-|    (doi: 10.1021/acs.jcim.6b00516),                                          |
-|    source (http://www.github.com/nbehrnd/armsd), and version used.           |
-+------------------------------------------------------------------------------+
-
-                                                                     14-Jul-2026
-
-
-*** Log file about the superposition of structures ***
-
-    "Model"...                                                            M1.xyz
-    "Reference"...                                                        M2.xyz
-
-* Consistency establishment between the structures:
-
-  The basic approach is to subsequently remove hydrogen atoms
-  until the same number of atoms is found in both molecules.
-  If the number of atoms is identical and the atom types belong
-  to the same group in the periodic table, the molecules are
-  considered as consistent.
-
-    No disorder in the structures was found.
-
-    Initial number of atoms in "Model"...                   	20  (7 H atoms)
-    Initial number of atoms in "Reference"...               	20  (7 H atoms)
-
-    Consistency between the structures was established:
-    The number of atoms in "Model"...                       	20  (7 H atoms)
-    The number of atoms in "Reference"...                   	20  (7 H atoms)
-
-    No further modifications were performed.
-
-    Final global atom count (number of hydrogens retained)...	20  (7 H atoms)
-
-* Transformation of the molecules into "Standard Orientation":
-  1. The center of mass was shifted to the Cartesian origin.
-  2. The moment of inertia tensor was constructed, diagonalized
-     and the eigenvectors rotated on the x, y and z axes.
-
-* Details of the matching process:
-    Structures were matched...                              	True
-    Applied matching algorithm...                           	distance
-    Solver used for matching...                             	hungarian
-    Solution of the matching problem...                     	regular
-    Number of highest deviations to be shown...             	5
-
-    The highest deviations were between the pairs...           [Angstrom]
-                                H-3 -- H-3                       0.51015
-                                H-5 -- H-5                       0.53917
-                                H-6 -- H-6                       0.57063
-                               O-20 -- O-20                      0.59831
-                               O-17 -- O-17                      0.72209
-    The RMSD after the initial matching was [Angstrom]..    	0.21395
-
-* Kabsch alignment:
-    # General settings
-    Substructures were defined...                           	False
-    Weighting function for Kabsch algorithm...              	none
-    Consideration of multi-center-contributions...          	False
-
-    # Differentiation criteria and color information
-    Number of colors for aRMSD plot...                      	19
-    Maximum RMSD value for color projection [Angstrom]..    	0.7
-    Threshold for bond comparison [Angstrom]...             	0.02
-    Number of distance pairs above threshold...             	13
-    Percentage of the colored intersections...              	9.999999999999998
-    Color for shorter bonds in "Model" vs. "Reference"...   	#006400  [HEX]
-    Color for longer bonds in "Model" vs. "Reference"...    	#CD0000  [HEX]
-    Number of bonds below threshold...                      	13
-    Color of "Model"...                                     	#CD0000  [HEX]
-    Color of "Reference"...                                 	#006400  [HEX]
-
-    Final rotation matrix from 'Standard Orientation':
-
-           |-0.99992015  -0.01135453  -0.00554716|
-     U  =  |+0.01155612  -0.99921955  -0.03777234|
-           |-0.00511394  -0.03783343  +0.99927097|
-
-    # This matrix aligns Model with Reference.
-    # U already includes all custom symmetry operations!
-
-
-
-* Final Quality of the Superposition:
-
-    RMSD (Kabsch test, refined superposition [Angstrom])... 	0.20274
-    Superposition R^2 (dimensionless)...                    	0.99499
-    Cosine similarity (dimensionless)...                    	0.99827
-    d values for the GARD calculation...                    	0.3, 1.2
-    GARD score (dimensionless)...                           	0.80828
-
-    For an introduction into the GARD calculation, see J. C. Baber,
-    D. C. Thompson, J. B. Cross and C. Humblet, J. Chem. Inf. Model.,
-    2009, 49, 1889-1900, doi: 10.1021/ci9001074.
-
-
-* Decomposition into different atom types          absolute     relative
-                                                  [Angstrom]      [%]
-                              C    (#  9)          0.11504      (08.48)
-                              H    (#  7)          0.20942      (28.10)
-                              O    (#  4)          0.31464      (63.42)
-
-    z-matrix properties:
-    # z-matrices are created for both molecules, based on
-    # (3 N - 1) bond distances, (3 N - 2) bond angles and
-    # (3 N - 3) dihedral angles.  Both the total RMSD and
-    # the relative contributions are calculated.
-    RMSD [Angstrom]...                                      	0.38087
-    Contribution of distances...                            	22.96  [%]
-    Contribution of angles...                               	43.52  [%]
-    Contribution of dihedral angles...                      	33.52  [%]
-
-* Evaluation of structural parameters:
-    # 1. The RMSE values are the root-mean-square errors
-    #    between the corresponding properties of the two structures.
-    # 2. The R**2 values are the the correlation coefficients
-    #    between the two data sets.
-
-    Number of bonds...                                      	20
-    R**2 of linear correlation (dimensionless)...           	0.95576
-    RMSE [Angstrom]...                                      	0.05050
-
-    Number of bond types...                                 	3
-    R**2 of linear correlation (dimensionless)...           	0.95576
-    RMSE [Angstrom]...                                      	0.03130
-
-    Number of angles...                                     	62
-    R**2 of linear correlation (dimensionless)...           	0.75591
-    RMSE [degrees]...                                       	2.84310
-
-    Number of dihedrals...                                  	148
-    R**2 of linear correlation (dimensionless)...           	0.99617
-    RMSE [degrees]...                                       	4.26160
-
-
-*** End of log file ***
+```text
 ```
 
 ## CLI log of a successful comparison
@@ -673,645 +535,52 @@ The two test data are provided by the GitHub repository (folder
 `examples`), the Kabsch test was run in an instance of Linux
 Debian 13/trixie with Python 3.13.5.
 
-``` text
-
-================================================================================
-                          aRMSD (version 1.0.0, 2026)
-================================================================================
-               A. Wagner, University of Heidelberg (2015, 2017),
-                           forked by N. Behrnd (2018)
-
---------------------------------- Description ----------------------------------
-Key features:
-* Parses data from various file formats
-* Establishes consistency and matches coordinate sequences of two molecules
-* Aligns two molecular structures based on the Kabsch algorithm
-* Supports different weighting functions for the superposition
-* Supports error propagation for experimental structures
-* Generates different visualization types of the superposition results
-* Writes outfiles that can be passed to other programs
-* The original version was created by A. Wagner under Windows.  You find it
-      hosted on GitHub: https://github.com/armsd/aRMSD.
-* You are using a derivative fork based on the former, developed under Linux
-      by N. Behrnd, hosted on GitHub: https://github.com/nbehrnd/aRMSD.
-
-*** Cite this program as:
-    A. Wagner, H.-J. Himmel, J. Chem. Inf. Model, 2017, 57, 428-438
-    (doi: 10.1021/acs.jcim.6b00516); with address and version of aRMSD used.
-
-Release dates of the individual modules:
-- core module:    	'2026-07-14'
-- plot module:    	'2026-07-03'
-- log  module:    	'2026-07-14'
-
-Module check:
-- numpy         	'2.5.1'
-- VTK           	'9.6.2'
-- matplotlib    	'3.11.0'
-- uncertainties 	'3.2.3'
-- openbabel     	'3.2.1'
---------------------------------------------------------------------------------
-
-Enter the file name with extension for the first file (comp./model)
->> M1.xyz
-
-> 'M1.xyz' has been loaded successfully! (#Atoms: 20)
-
-Enter the file name with extension for the second file (exp./reference)
->> M2.xyz
-
-> 'M2.xyz' has been loaded successfully! (#Atoms: 20)
---------------------------------------------------------------------------------
-... Files have been loaded!
-
---------------------------------------------------------------------------------
-> Checking for coordinate standard deviations...
-... No standard deviations were found!
---------------------------------------------------------------------------------
-
-  Checking length unit of xyz coordinates ...
-  The coordinate unit is [Angstrom]
-
-  Checking length unit of xyz coordinates ...
-  The coordinate unit is [Angstrom]
-
-> The current status was saved successfully!
-
-
---------------------------------------------------------------------------------
-================ Consistency Checks and Structural Modification ================
---------------------------------------------------------------------------------
-
-> Performing consistency checks ... (Number of atoms: 20, 20)
-  There are (7 & 7) H atoms in the molecules
-
-> The structures of both molecules are consistent.
-
---------------------------------------------------------------------------------
-    What should happen to the remaining 7 H-atoms?
---------------------------------------------------------------------------------
-    Info: The exclusion of H-atoms in RMSD calculations is recommended if
-          they were not located and refined in the X-ray experiment
---------------------------------------------------------------------------------
-0   ... remove all hydrogen atoms (7)
-3   ... keep all hydrogen atoms
---------------------------------------------------------------------------------
-
->>  Enter your choice: 3
-
-> The molecules were rotated into 'Standard Orientation' ...
-
-> The current status was saved successfully!
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'False'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
->>  Enter your choice: 3
-
-> Reflection of 'Model' structure at the xz-plane ...
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'False'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
->>  Enter your choice: 4
-
-> Reflection of 'Model' structure at the yz-plane ...
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'False'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
->>  Enter your choice: 10
-
-> The current status was saved successfully!
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'False'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
->>  Enter your choice: -1
-
---------------------------------------------------------------------------------
-
-	The geometric RMSD of the current alignment is:  0.214 A
-
-		 The 5 most disordered atom pairs are:
-		Entry		      Pair		  Distance / A
-		  5		   H-3 -- H-3   	    0.510
-		  4		   H-5 -- H-5   	    0.539
-		  3		   H-6 -- H-6   	    0.571
-		  2		  O-20 -- O-20  	    0.598
-		  1		  O-17 -- O-17  	    0.722
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'True'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
->>  Enter your choice: 10
-
-> The current status was saved successfully!
-
---------------------------------------------------------------------------------
-=================== Symmetry Adjustments & Sequence Matching ===================
---------------------------------------------------------------------------------
--6  Set number of deviations which are highlighted in the plot (current = 5)
--5  Load the saved status (save point available: 'True')
--4  Change plot settings
--3  Manually swap atoms in Model structure
--2  Change matching algorithm or solver
--1  Match molecular sequences based on current alignment
---------------------------------------------------------------------------------
-    Current matching algorithm  : 'distance'
-    Current matching solver     : 'hungarian'
-    Structures were matched     : 'True'
---------------------------------------------------------------------------------
-0   ... exit the menu (no return)
-1   ... inversion at the origin
-2   ... reflection at the xy plane
-3   ... reflection at the xz plane
-4   ... reflection at the yz plane
-5   ... rotation around the x axis
-6   ... rotation around the y axis
-7   ... rotation around the z axis
-8   ... show the molecules again
---------------------------------------------------------------------------------
-10  ... save current changes (status was saved: 'True')
-20  ... export structures
---------------------------------------------------------------------------------
-
->>  Enter your choice: 0
-
-> Exiting symmetry transformation menu ...
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'False'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: -1
-
---------------------------------------------------------------------------------
-========================= Quality of the Superposition =========================
---------------------------------------------------------------------------------
-
-> The type of weighting function is: 'none'
-
-
----------------------------- Similarity Descriptors ----------------------------
-   >>>   Superposition R^2 :  0.99499
-   >>>   Cosine similarity :  0.99827
-   >>>   GARD score        :  0.80828
-
-
--------------------------- Root-Mean-Square-Deviation --------------------------
-   >>>   RMSD              :  0.20274 Angstrom
-
-   >>>   - Decomposition   :  Individual atom types  (total percentage)
-           C    (#  9)     :  0.11504 Angstrom  (08.48 %)
-           H    (#  7)     :  0.20942 Angstrom  (28.10 %)
-           O    (#  4)     :  0.31464 Angstrom  (63.42 %)
-
-
------------------------------ Z-matrix properties ------------------------------
-   >>>   RMSD              :  0.38087
-
-   >>>   - Decomposition   :  total percentage
-             distances     :  22.96 %
-             angles        :  43.52 %
-             dihedrals     :  33.52 %
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: 0
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: 1
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-> To save the scene as *.png, press 's'.
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: 2
-
-> Results are now shown in a separate window.
-... To continue, quit the pop-up window with 'q'.
-
-
----------------- The Highest Deviations in Internal Coordinates ----------------
-The 3 highest deviations are printed below
-Entries are: Atoms, values in the Model and Reference, difference
---------------------------------------------------------------------------------
- >> Bonds (in Angstrom):
-    1.  [C-15, C-16] 1.455 1.598	Diff. 0.14300000000000002
-    2.  [C-8, O-17] 1.252 1.143	Diff. -0.10899999999999999
-    3.  [C-8, C-9] 1.49 1.55	Diff. 0.06000000000000005
---------------------------------------------------------------------------------
- >> Bond angles (in deg.):
-    1.  [O-17, C-8, O-18] 119.78 128.56	Diff. 8.780000000000001
-    2.  [O-18, C-8, O-17] 119.78 128.56	Diff. 8.780000000000001
-    3.  [O-18, C-8, C-9] 117.731 112.809	Diff. -4.921999999999997
---------------------------------------------------------------------------------
- >> Dihedral angles (in deg.):
-    1.  [C-14, C-9, C-8, O-18] 35.01 50.081	Diff. 15.071000000000005
-    2.  [O-18, C-8, C-9, C-14] 35.01 50.081	Diff. 15.071000000000005
-    3.  [O-17, C-8, C-9, C-14] 144.42 130.267	Diff. -14.152999999999992
---------------------------------------------------------------------------------
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: 3
-
---------------------------------------------------------------------------------
-========================= Quality of the Superposition =========================
---------------------------------------------------------------------------------
-
-> The type of weighting function is: 'none'
-
-
----------------------------- Similarity Descriptors ----------------------------
-   >>>   Superposition R^2 :  0.99499
-   >>>   Cosine similarity :  0.99827
-   >>>   GARD score        :  0.80828
-
-
--------------------------- Root-Mean-Square-Deviation --------------------------
-   >>>   RMSD              :  0.20274 Angstrom
-
-   >>>   - Decomposition   :  Individual atom types  (total percentage)
-           C    (#  9)     :  0.11504 Angstrom  (08.48 %)
-           H    (#  7)     :  0.20942 Angstrom  (28.10 %)
-           O    (#  4)     :  0.31464 Angstrom  (63.42 %)
-
-
------------------------------ Z-matrix properties ------------------------------
-   >>>   RMSD              :  0.38087
-
-   >>>   - Decomposition   :  total percentage
-             distances     :  22.96 %
-             angles        :  43.52 %
-             dihedrals     :  33.52 %
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: 5
-
-> A logfile (aRMSD_logfile.out) has been written successfully!
-
---------------------------------------------------------------------------------
-================= Kabsch Algorithm, Statistics & Visualization =================
---------------------------------------------------------------------------------
--10 Exit aRMSD
--8  Plot aRMSD color map
--7  Change general RMSD settings
--6  Add/remove bond
--4  Change plot settings
--3  Define two substructures (structures are defined: 'False')
--2  Change weighting function
--1  Perform Kabsch alignment (required for all functions)
---------------------------------------------------------------------------------
-    Current weighting function  : 'none'
-    Calculate mcc contribution  : 'False'
-    Kabsch alignment performed  : 'True'
---------------------------------------------------------------------------------
-0   ... visualize results in aRMSD representation
-1   ... visualize structural superposition
-2   ... perform statistic investigation of bond lengths and angles
-3   ... show RMSD results
-4   ... interpolate between the structures (cart., 10 steps)
-5   ... generate outfile
-20  ... export structural data
---------------------------------------------------------------------------------
-
->>  Enter your choice: -10
-
---------------------------------------------------------------------------------
-========================== Normal program termination ==========================
---------------------------------------------------------------------------------
+```text
 ```
 
-[^1]: Model `M1.xyz` and `M1.pdb` are derivated from entry `FEHGAB` of
-    CCDC's CSD file; primary reference: Santana, M. D.; Lozano, A. A.;
-    García, G.; López, G.; Pérez, J. Five-Coordinate Nickel(ii)
-    Complexes with Carboxylate Anions and Derivatives of
-    1,5,9-Triazacyclododec-1-Ene: Structural and1 H NMR Spectroscopic
-    Studies. *Dalton Trans.* **2005**, No. 1, 104-109.
-    <https://doi.org/10.1039/B413547D>. `M2.xyz` and `M2.pdb` are
-    derivated from entry `IVUYEE` of CCDC's CSD file; primary reference:
-    Poyraz, M.; Banti, C. N.; Kourkoumelis, N.; Dokorou, V.; Manos, M.
-    J.; Simčič, M.; Golič-Grdadolnik, S.; Mavromoustakos, T.;
-    Giannoulis, A. D.; Verginadis, I. I.; Charalabopoulos, K.;
-    Hadjikakou, S. K. Synthesis, Structural Characterization and
-    Biological Studies of Novel Mixed Ligand Ag(I) Complexes with
-    Triphenylphosphine and Aspirin or Salicylic Acid. *Inorg. Chim.
-    Acta* **2011**, *375* (1), 114–121.
-    <https://doi.org/10.1016/j.ica.2011.04.032>.
+\[^1\]: Model `M1.xyz` and `M1.pdb` are derivated from entry `FEHGAB` of
+CCDC's CSD file; primary reference: Santana, M. D.; Lozano, A. A.;
+García, G.; López, G.; Pérez, J. Five-Coordinate Nickel(ii)
+Complexes with Carboxylate Anions and Derivatives of
+1,5,9-Triazacyclododec-1-Ene: Structural and1 H NMR Spectroscopic
+Studies. *Dalton Trans.* **2005**, No. 1, 104-109.
+<https://doi.org/10.1039/B413547D>. `M2.xyz` and `M2.pdb` are
+derivated from entry `IVUYEE` of CCDC's CSD file; primary reference:
+Poyraz, M.; Banti, C. N.; Kourkoumelis, N.; Dokorou, V.; Manos, M.
+J.; Simčič, M.; Golič-Grdadolnik, S.; Mavromoustakos, T.;
+Giannoulis, A. D.; Verginadis, I. I.; Charalabopoulos, K.;
+Hadjikakou, S. K. Synthesis, Structural Characterization and
+Biological Studies of Novel Mixed Ligand Ag(I) Complexes with
+Triphenylphosphine and Aspirin or Salicylic Acid. *Inorg. Chim.
+Acta* **2011**, *375* (1), 114–121.
+<https://doi.org/10.1016/j.ica.2011.04.032>.
 
-[^2]: Dolomanov, O. V.; Bourhis, L. J.; Gildea, R. J.; Howard, J. A. K.;
-    Puschmann, H. OLEX2 : A Complete Structure Solution, Refinement and
-    Analysis Program. *J. Appl. Crystallogr.* **2009**, *42* (2),
-    339–341. <https://doi.org/10.1107/S0021889808042726>. Olex2,
-    version 1.2.10.
+\[^2\]: Dolomanov, O. V.; Bourhis, L. J.; Gildea, R. J.; Howard, J. A. K.;
+Puschmann, H. OLEX2 : A Complete Structure Solution, Refinement and
+Analysis Program. *J. Appl. Crystallogr.* **2009**, *42* (2),
+339–341. <https://doi.org/10.1107/S0021889808042726>. Olex2,
+version 1.2.10.
 
-[^3]: Open Babel, <http://openbabel.org/>. For further details, see
-    O’Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.; Vandermeersch,
-    T.; Hutchison, G. R. Open Babel: An Open Chemical Toolbox. *J
-    Cheminform* **2011**, *3* (1), 33.
-    <https://doi.org/10.1186/1758-2946-3-33>.
+\[^3\]: Open Babel, <http://openbabel.org/>. For further details, see
+O’Boyle, N. M.; Banck, M.; James, C. A.; Morley, C.; Vandermeersch,
+T.; Hutchison, G. R. Open Babel: An Open Chemical Toolbox. *J
+Cheminform* **2011**, *3* (1), 33.
+<https://doi.org/10.1186/1758-2946-3-33>.
 
-[^4]: The approximate wavelength of K alpha-1 lines of typical targets
-    are 0.709 A (Mo, 17479 eV), 1.541 A (Cu, 8049 eV); 2.290 A (Cr,
-    5415 eV), 1.1936 A (Fe, 6404 eV), 1.789 A (Co, 6930 eV), or 0.559 A
-    (Ag, 17479 eV).
+\[^4\]: The approximate wavelength of K alpha-1 lines of typical targets
+are 0.709 A (Mo, 17479 eV), 1.541 A (Cu, 8049 eV); 2.290 A (Cr,
+5415 eV), 1.1936 A (Fe, 6404 eV), 1.789 A (Co, 6930 eV), or 0.559 A
+(Ag, 17479 eV).
 
-[^5]: File `Mo-complex-exp.xyz` is a rewrite of CCDC's record `SAZJIO`
-    (accession number 865133 by 31/05/2012, CCDC assigned identifier
-    <https://doi.org/10.5517/ccy17jq>) by Jmol as accessed on
-    2026-07-23, file `Mo-complex-exp.cif`. The primary literature
-    reference: Wagner, A.; Kaifer, E.; Himmel, H.-J. Diborane(4)–Metal
-    Bonding: Between Hydrogen Bridges and Frustrated Oxidative Addition.
-    *Chem. Commun.* **2012**, *48* (43), 5277.
-    <https://doi.org/10.1039/c2cc31671d>.
+\[^5\]: File `Mo-complex-exp.xyz` is a rewrite of CCDC's record `SAZJIO`
+(accession number 865133 by 31/05/2012, CCDC assigned identifier
+<https://doi.org/10.5517/ccy17jq>) by Jmol as accessed on
+2026-07-23, file `Mo-complex-exp.cif`. The primary literature
+reference: Wagner, A.; Kaifer, E.; Himmel, H.-J. Diborane(4)–Metal
+Bonding: Between Hydrogen Bridges and Frustrated Oxidative Addition.
+*Chem. Commun.* **2012**, *48* (43), 5277.
+<https://doi.org/10.1039/c2cc31671d>.
 
-[^6]: Directory `docs/docSources` of the GitHub repository includes
-    these and additional visualizations for additional weights about the
-    same Mo complex in the same orientation.
+\[^6\]: Directory `docs/docSources` of the GitHub repository includes
+these and additional visualizations for additional weights about the
+same Mo complex in the same orientation.
