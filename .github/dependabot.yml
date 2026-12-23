@@ -12,8 +12,8 @@ updates:
     cooldown:
       default-days: 7
 
-  # Maintain Python dependencies
-  - package-ecosystem: "pip"  # i.e. updates only in `pyproject.toml`
+  # Maintain Python dependencies in pyproject.toml and uv.lock
+  - package-ecosystem: "uv"
     directory: "/"
     schedule:
       interval: "monthly"
