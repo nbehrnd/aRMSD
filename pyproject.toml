@@ -44,7 +44,7 @@ email = "arne.wagner@aci.uni-heidelberg.de"
 [project.optional-dependencies]
 dev = [
   "pre-commit==4.7",
-  "ruff==0.17.6",
+  "ruff==0.17.7",
 ]
 [project.urls]
 Homepage = "https://github.com/nbehrnd/aRMSD"
